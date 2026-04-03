@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Snap | Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <nav class="site-nav">
+            <div class="brand">
+                <div class="brand-badge">BS</div>
+                <div class="brand-copy">
+                    <strong>Bio Snap</strong>
+                    <span>Upload and analyze</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('upload_page') }}" class="nav-link active">Upload</a>
+            </div>
+        </nav>
+
+        <section class="upload-card">
+            <div class="eyebrow">Upload Page</div>
+            <h1>Upload Blood Cell Image</h1>
+            <p class="section-copy">
+                Select a microscope image and submit it for prediction. Supported formats: JPG, JPEG, PNG, BMP, and WEBP.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert-box">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="upload-grid">
+                <form method="POST" action="{{ url_for('predict_page') }}" enctype="multipart/form-data" class="upload-form">
+                    <label for="image" class="upload-dropzone">
+                        <div class="upload-icon">+</div>
+                        <span class="upload-title">Choose Your Image</span>
+                        <span class="upload-subtitle">Drag and drop or click to browse from your computer</span>
+                        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp" required>
+                    </label>
+
+                    <div class="hero-actions">
+                        <button type="submit" class="primary-btn">Analyze Image</button>
+                        <a href="{{ url_for('home') }}" class="ghost-btn">Back Home</a>
+                    </div>
+                </form>
+
+                <aside class="sample-card">
+                    <span class="mini-label">Upload Guide</span>
+                    <h2>Better prediction starts with a clean image</h2>
+                    <p class="guide-copy">Use a focused microscope image with the blood cell centered and minimal blur for stronger classification quality.</p>
+
+                    <div class="sample-list">
+                        <div class="sample-row">
+                            <span>Recommended size</span>
+                            <strong>128px+</strong>
+                        </div>
+                        <div class="sample-row">
+                            <span>Accepted formats</span>
+                            <strong>JPG / PNG / WEBP</strong>
+                        </div>
+                        <div class="sample-row">
+                            <span>Maximum upload</span>
+                            <strong>8 MB</strong>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+

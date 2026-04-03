@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Snap | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <nav class="site-nav">
+            <div class="brand">
+                <div class="brand-badge">BS</div>
+                <div class="brand-copy">
+                    <strong>Bio Snap</strong>
+                    <span>AI blood cell identification system</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+                <a href="{{ url_for('upload_page') }}" class="nav-link">Upload</a>
+                <a href="{{ url_for('health') }}" class="nav-link">Health</a>
+            </div>
+        </nav>
+
+        <section class="hero-card">
+            <div class="hero-top">
+                <div class="hero-panel">
+                    <div class="eyebrow">Bio Snap</div>
+                    <h1 class="hero-title">
+                        <span class="highlight">Normal White Blood Cell</span><br>
+                        <span class="highlight-accent">Classification and Multiple Optimization</span>
+                    </h1>
+                    <p class="hero-copy">
+                        Bio Snap is designed for normal white blood cell classification using your
+                        trained deep-learning model with a cleaner workflow for upload, prediction,
+                        and result review.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Cell Classes</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">AI</span>
+                            <span class="stat-label">Model Prediction</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Clean Pages</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="{{ url_for('upload_page') }}" class="primary-btn">Launch Prediction</a>
+                        <a href="#workflow" class="ghost-btn">View Workflow</a>
+                    </div>
+                </div>
+
+                <aside class="hero-side">
+                    <div class="scan-header">
+                        <strong>System Monitor</strong>
+                        <span class="status-live">Live Ready</span>
+                    </div>
+                    <div class="scan-box">
+                        <strong>Model Source</strong>
+                        <span>`model.h5` integration active</span>
+                    </div>
+                    <div class="scan-box">
+                        <strong>Supported Results</strong>
+                        <span>Eosinophil, Lymphocyte, Monocyte, Neutrophil</span>
+                    </div>
+                    <div class="scan-box">
+                        <strong>Accuracy Note</strong>
+                        <span>Better accuracy needs more dataset images and retraining of the model.</span>
+                    </div>
+                    <div class="scan-row">
+                        <span>Inference Status</span>
+                        <div class="signal"></div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="hero-grid" id="workflow">
+                <article class="info-tile">
+                    <span class="tile-label">Page 1</span>
+                    <h2>Bio Snap landing page</h2>
+                    <p class="card-copy">The first page now uses the correct project name and the corrected title for normal white blood cell classification.</p>
+                </article>
+
+                <article class="info-tile">
+                    <span class="tile-label">Page 2</span>
+                    <h2>Focused upload experience</h2>
+                    <p class="card-copy">A dedicated upload screen with better spacing, file guidance, and clean structure.</p>
+                </article>
+
+                <article class="info-tile">
+                    <span class="tile-label">Page 3</span>
+                    <h2>Top prediction only</h2>
+                    <p class="card-copy">The result page is focused on the highest prediction instead of showing all four class percentages at the same time.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+

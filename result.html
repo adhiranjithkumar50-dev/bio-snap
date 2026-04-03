@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Snap | Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <nav class="site-nav">
+            <div class="brand">
+                <div class="brand-badge">BS</div>
+                <div class="brand-copy">
+                    <strong>Bio Snap</strong>
+                    <span>Prediction results</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('upload_page') }}" class="nav-link">Upload</a>
+                <a href="#" class="nav-link active">Result</a>
+            </div>
+        </nav>
+
+        <section class="result-layout">
+            <div class="result-header">
+                <div>
+                    <div class="eyebrow">Prediction Result</div>
+                    <h1>Final Prediction Result</h1>
+                    <p class="section-copy">This page now shows only the highest-confidence class result for the uploaded image.</p>
+                </div>
+                <div class="hero-actions header-actions">
+                    <a href="{{ url_for('upload_page') }}" class="ghost-btn">Upload Another</a>
+                    <a href="{{ url_for('home') }}" class="primary-btn">Go Home</a>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <article class="panel-card image-panel">
+                    <h2>Uploaded Image</h2>
+                    <div class="image-frame">
+                        <img
+                            src="{{ url_for('static', filename=uploaded_image) }}"
+                            alt="Uploaded blood cell image"
+                            class="result-image"
+                        >
+                    </div>
+                </article>
+
+                <article class="panel-card summary-panel">
+                    <h2>Final Prediction</h2>
+                    <div class="prediction-chip">Detected Class</div>
+                    <div class="main-prediction">{{ prediction.label }}</div>
+                    <div class="confidence-box">
+                        <span>Model Confidence</span>
+                        <strong>{{ prediction.confidence }}%</strong>
+                    </div>
+
+                    <div class="result-note">
+                        <p class="metric-copy">Only the highest prediction is displayed here. If some images give wrong values, the model should be retrained with more dataset images for better stability.</p>
+                    </div>
+
+                    <div class="stats-grid single-result-grid">
+                        <div class="score-card score-card-active primary-result-card">
+                            <div class="score-meta">
+                                <span>{{ prediction.label }}</span>
+                                <strong>{{ prediction.confidence }}%</strong>
+                            </div>
+                            <div class="score-track">
+                                <div class="score-fill" style="width: {{ prediction.confidence }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
